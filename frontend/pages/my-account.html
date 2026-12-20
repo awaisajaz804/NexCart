@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | NexCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #fff;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .profile-card h2 {
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .profile-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-item label {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .profile-item p {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 13px;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            color: #dc2626;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .profile-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>NexCart</h2>
+        <a href="../shop.html">Back to Shop</a>
+    </header>
+
+    <div class="container">
+
+        <div class="profile-card">
+
+            <h2>My Account</h2>
+            <p class="subtitle">Your registered account information</p>
+
+            <div id="profileContent">
+                <p>Loading your profile...</p>
+            </div>
+
+            <p class="message" id="message"></p>
+
+            <a href="../shop.html" class="back-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/users";
+
+        async function loadMyProfile() {
+
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                window.location.href = "Authentication/login.html";
+                return;
+            }
+
+            const profileContent = document.getElementById("profileContent");
+            const message = document.getElementById("message");
+
+            try {
+
+                const response = await fetch(`${API_URL}/profile`, {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    if (response.status === 401 || response.status === 403) {
+                        localStorage.removeItem("token");
+                        localStorage.removeItem("user");
+
+                        window.location.href = "Authentication/login.html";
+                        return;
+                    }
+
+                    throw new Error(data.message || "Unable to load profile");
+                }
+
+                const user = data.user;
+
+                const registeredDate = user.createdAt
+                    ? new Date(user.createdAt).toLocaleDateString()
+                    : "Not available";
+
+                profileContent.innerHTML = `
+                    <div class="profile-item">
+                        <label>Full Name</label>
+                        <p>${escapeHTML(user.name)}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Email Address</label>
+                        <p>${escapeHTML(user.email)}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Phone Number</label>
+                        <p>${escapeHTML(user.phone)}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Account Type</label>
+                        <p>${escapeHTML(user.role)}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Account Status</label>
+                        <p>
+                            <span class="status">
+                                ${user.isActive ? "Active" : "Inactive"}
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Registration Date</label>
+                        <p>${registeredDate}</p>
+                    </div>
+                `;
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                profileContent.innerHTML = "";
+
+            }
+        }
+
+        function escapeHTML(value) {
+            const div = document.createElement("div");
+            div.textContent = value ?? "";
+            return div.innerHTML;
+        }
+
+        loadMyProfile();
+    </script>
+
+</body>
+</html>

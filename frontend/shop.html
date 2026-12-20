@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | NexCart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+<div class="top-bar">
+    ✨ Welcome to NexCart – Your Smart Shopping Destination!
+</div>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">NexCart<span>.</span></a>
+
+    <nav class="shop-nav">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+    </nav>
+
+    <form class="search-box" id="searchForm">
+        <span>⌕</span>
+        <input type="search" id="searchInput" placeholder="Search products...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="header-buttons" id="authArea">
+        <a href="pages/Authentication/login.html" class="login-btn">Login</a>
+        <a href="pages/Authentication/register.html" class="register-btn">Sign Up</a>
+    </div>
+
+    <a href="pages/cart.html" class="cart-btn">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </a>
+
+</header>
+
+<main>
+
+    <!-- COMPACT SHOP HERO -->
+
+    <section class="shop-hero">
+
+        <div class="shop-hero-content">
+            <span class="hero-tag">NEXCART COLLECTION</span>
+
+            <h1>
+                Find Products
+                <span>You’ll Love.</span>
+            </h1>
+
+            <p>
+                Discover quality products, explore amazing collections
+                and enjoy a smarter shopping experience.
+            </p>
+
+            <a href="#products" class="hero-shop-btn">
+                Explore Products →
+            </a>
+        </div>
+
+        <div class="shop-hero-visual">
+            <div class="shop-visual-circle">🛍️</div>
+            <div class="shop-floating floating-one">✨ Great Collections</div>
+            <div class="shop-floating floating-two">💎 Quality Products</div>
+        </div>
+
+    </section>
+
+
+    <!-- SHOP CONTENT -->
+
+    <section class="shop-container">
+
+        <div class="shop-heading">
+            <div>
+                <span class="small-heading">EXPLORE OUR STORE</span>
+                <h2 id="pageHeading">All Products</h2>
+                <p id="pageDescription">Discover products from every category.</p>
+            </div>
+
+            <span class="results-count" id="productCount">
+                Loading...
+            </span>
+        </div>
+
+
+        <!-- CATEGORY QUICK FILTERS -->
+
+        <div class="quick-categories">
+
+            <button class="quick-category active" data-category="all">
+                <span>🛍️</span>
+                All Products
+            </button>
+
+            <button class="quick-category" data-category="Electronics">
+                <span>🎧</span>
+                Electronics
+            </button>
+
+            <button class="quick-category" data-category="Fashion">
+                <span>👕</span>
+                Fashion
+            </button>
+
+            <button class="quick-category" data-category="Accessories">
+                <span>⌚</span>
+                Accessories
+            </button>
+
+            <button class="quick-category" data-category="Home & Living">
+                <span>🏠</span>
+                Home & Living
+            </button>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="filter-panel">
+
+            <div class="filter-title">
+                <h3>Filter Products</h3>
+            </div>
+
+            <div class="filter-controls">
+
+                <div class="filter-field">
+                    <label for="categoryFilter">Category</label>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="sortFilter">Sort By</label>
+
+                    <select id="sortFilter">
+                        <option value="default">Default</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <button id="resetFilters" class="reset-btn">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="products-heading" id="products">
+
+            <h2 id="collectionTitle">Our Collection</h2>
+
+            <span id="showingCount"></span>
+
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+            <div class="loading-message">
+                <span>⏳</span>
+                <h3>Loading Products...</h3>
+                <p>Please wait while we load your products.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWSLETTER -->
+
+    <section class="shop-newsletter">
+
+        <div>
+            <span>SHOP SMARTER WITH NEXCART</span>
+            <h2>Your Next Favorite Product Awaits.</h2>
+            <p>Explore our collection and find something special.</p>
+        </div>
+
+        <a href="#products">Start Shopping →</a>
+
+    </section>
+
+</main>
+
+
+<footer class="shop-footer">
+
+    <h2>NexCart<span>.</span></h2>
+
+    <p>Your favorite destination for smarter online shopping.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="pages/cart.html">Cart</a>
+        <a href="pages/my-orders.html">My Orders</a>
+        <a href="pages/my-account.html">My Account</a>
+    </div>
+
+    <div class="copyright">
+        © 2026 NexCart. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+// ========================================
+// CONFIGURATION
+// ========================================
+
+const API_URL = "http://localhost:5000/api/products";
+
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
+
+const productCount = document.getElementById("productCount");
+const showingCount = document.getElementById("showingCount");
+
+const pageHeading = document.getElementById("pageHeading");
+const pageDescription = document.getElementById("pageDescription");
+const collectionTitle = document.getElementById("collectionTitle");
+
+const cartCount = document.getElementById("cartCount");
+const authArea = document.getElementById("authArea");
+const toast = document.getElementById("toast");
+
+let allProducts = [];
+let activeCategory = "all";
+let toastTimer;
+
+
+// ========================================
+// CATEGORY NORMALIZATION
+// ========================================
+
+function normalizeCategory(value) {
+
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+
+}
+
+
+// ========================================
+// READ CATEGORY FROM URL
+// ========================================
+
+function getUrlCategory() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    return params.get("category") || "all";
+
+}
+
+
+// ========================================
+// CATEGORY PAGE HEADING
+// ========================================
+
+function updateCategoryHeading(category) {
+
+    if (category === "all") {
+
+        pageHeading.textContent = "All Products";
+
+        pageDescription.textContent =
+            "Discover products from every category.";
+
+        collectionTitle.textContent = "Our Collection";
+
+    } else {
+
+        pageHeading.textContent = category;
+
+        pageDescription.textContent =
+            "Explore our " + category + " collection.";
+
+        collectionTitle.textContent =
+            category + " Products";
+
+    }
+
+}
+
+
+// ========================================
+// UPDATE CATEGORY BUTTONS
+// ========================================
+
+function updateCategoryButtons() {
+
+    document.querySelectorAll(".quick-category").forEach(button => {
+
+        const buttonCategory = normalizeCategory(
+            button.dataset.category
+        );
+
+        button.classList.toggle(
+            "active",
+            buttonCategory === normalizeCategory(activeCategory)
+        );
+
+    });
+
+}
+
+
+// ========================================
+// TOAST
+// ========================================
+
+function showToast(message) {
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2500);
+
+}
+
+
+// ========================================
+// CUSTOMER AUTHENTICATION
+// ========================================
+
+function updateAuthArea() {
+
+    const token = localStorage.getItem("customerToken");
+
+    let user = null;
+
+    try {
+
+        user = JSON.parse(
+            localStorage.getItem("customerUser") || "null"
+        );
+
+    } catch (error) {
+
+        user = null;
+
+    }
+
+    if (token && user && user.role === "customer") {
+
+        const welcome = document.createElement("span");
+
+        welcome.className = "welcome";
+
+        welcome.textContent = "Hello, " + (user.name || "Customer");
+
+        const logout = document.createElement("button");
+
+        logout.className = "logout-btn";
+
+        logout.textContent = "Logout";
+
+        logout.addEventListener("click", customerLogout);
+
+        authArea.replaceChildren(welcome, logout);
+
+    } else {
+
+        const login = document.createElement("a");
+
+        login.href = "pages/Authentication/login.html";
+
+        login.className = "login-btn";
+
+        login.textContent = "Login";
+
+        const register = document.createElement("a");
+
+        register.href = "pages/Authentication/register.html";
+
+        register.className = "register-btn";
+
+        register.textContent = "Sign Up";
+
+        authArea.replaceChildren(login, register);
+
+    }
+
+}
+
+
+// ========================================
+// LOGOUT
+// ========================================
+
+function customerLogout() {
+
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    localStorage.removeItem("customerToken");
+
+    localStorage.removeItem("customerUser");
+
+    updateAuthArea();
+
+    showToast("Logged out successfully!");
+
+}
+
+
+// ========================================
+// CART COUNT
+// ========================================
+
+function updateCartCount() {
+
+    let cart = [];
+
+    try {
+
+        cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+        if (!Array.isArray(cart)) cart = [];
+
+    } catch (error) {
+
+        cart = [];
+
+    }
+
+    const total = cart.reduce((sum, item) => {
+
+        return sum + Number(item.quantity || 0);
+
+    }, 0);
+
+    cartCount.textContent = total;
+
+}
+
+
+// ========================================
+// LOAD PRODUCTS
+// ========================================
+
+async function loadProducts() {
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+
+            throw new Error("Unable to load products.");
+
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !Array.isArray(data.products)) {
+
+            throw new Error("Invalid products response.");
+
+        }
+
+        allProducts = data.products;
+
+        loadCategories();
+
+        const requestedCategory = getUrlCategory();
+
+        const matchedCategory = allProducts.find(product => {
+
+            return normalizeCategory(product.category) ===
+                normalizeCategory(requestedCategory);
+
+        });
+
+        activeCategory = matchedCategory
+            ? matchedCategory.category
+            : "all";
+
+        categoryFilter.value = activeCategory;
+
+        updateCategoryHeading(activeCategory);
+
+        updateCategoryButtons();
+
+        filterProducts();
+
+    } catch (error) {
+
+        console.error(error);
+
+        productGrid.innerHTML = `
+            <div class="loading-message error-message">
+                <span>⚠️</span>
+                <h3>Unable to Load Products</h3>
+                <p>Please make sure your backend server is running.</p>
+                <button onclick="loadProducts()">Try Again</button>
+            </div>
+        `;
+
+        productCount.textContent = "Unavailable";
+
+    }
+
+}
+
+
+// ========================================
+// LOAD DYNAMIC CATEGORIES
+// ========================================
+
+function loadCategories() {
+
+    categoryFilter.innerHTML = `
+        <option value="all">All Categories</option>
+    `;
+
+    const categories = [
+        ...new Set(
+            allProducts
+                .map(product => product.category)
+                .filter(Boolean)
+        )
+    ];
+
+    categories.forEach(category => {
+
+        const option = document.createElement("option");
+
+        option.value = category;
+
+        option.textContent = category;
+
+        categoryFilter.appendChild(option);
+
+    });
+
+}
+
+
+// ========================================
+// FILTER PRODUCTS
+// ========================================
+
+function filterProducts() {
+
+    const search = searchInput.value.toLowerCase().trim();
+
+    let filtered = allProducts.filter(product => {
+
+        const matchesSearch =
+            String(product.name || "").toLowerCase().includes(search) ||
+            String(product.category || "").toLowerCase().includes(search);
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            normalizeCategory(product.category) ===
+            normalizeCategory(activeCategory);
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+
+    // SORTING
+
+    const sort = sortFilter.value;
+
+    if (sort === "low") {
+
+        filtered.sort((a, b) => Number(a.price) - Number(b.price));
+
+    } else if (sort === "high") {
+
+        filtered.sort((a, b) => Number(b.price) - Number(a.price));
+
+    } else if (sort === "name") {
+
+        filtered.sort((a, b) =>
+            String(a.name).localeCompare(String(b.name))
+        );
+
+    }
+
+
+    displayProducts(filtered);
+
+}
+
+
+// ========================================
+// SELECT CATEGORY
+// ========================================
+
+function selectCategory(category, updateUrl = true) {
+
+    activeCategory = category;
+
+    categoryFilter.value = category;
+
+    updateCategoryHeading(category);
+
+    updateCategoryButtons();
+
+    if (updateUrl) {
+
+        const url = new URL(window.location.href);
+
+        if (category === "all") {
+
+            url.searchParams.delete("category");
+
+        } else {
+
+            url.searchParams.set("category", category);
+
+        }
+
+        window.history.pushState({}, "", url);
+
+    }
+
+    filterProducts();
+
+}
+
+
+// ========================================
+// DISPLAY PRODUCTS
+// ========================================
+
+function displayProducts(products) {
+
+    productGrid.innerHTML = "";
+
+    productCount.textContent =
+        products.length + " Products Found";
+
+    showingCount.textContent =
+        "Showing " + products.length + " products";
+
+
+    if (products.length === 0) {
+
+        productGrid.innerHTML = `
+            <div class="loading-message">
+                <span>🔍</span>
+                <h3>No Products Found</h3>
+                <p>Try changing your search or category filters.</p>
+                <button onclick="selectCategory('all')">
+                    View All Products
+                </button>
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    products.forEach(product => {
+
+        const card = document.createElement("div");
+
+        card.className = "product-card";
+
+
+        // IMAGE
+
+        const imageWrapper = document.createElement("div");
+
+        imageWrapper.className = "product-image-wrapper";
+
+        if (product.image) {
+
+            const img = document.createElement("img");
+
+            img.className = "product-image";
+
+            img.src = product.image;
+
+            img.alt = product.name || "Product";
+
+            img.onerror = () => {
+
+                const placeholder = document.createElement("div");
+
+                placeholder.className = "no-image";
+
+                placeholder.textContent = "📦";
+
+                img.replaceWith(placeholder);
+
+            };
+
+            imageWrapper.appendChild(img);
+
+        } else {
+
+            const placeholder = document.createElement("div");
+
+            placeholder.className = "no-image";
+
+            placeholder.textContent = "📦";
+
+            imageWrapper.appendChild(placeholder);
+
+        }
+
+
+        // STOCK BADGE
+
+        const badge = document.createElement("span");
+
+        badge.className = Number(product.stock) > 0
+            ? "stock-badge"
+            : "stock-badge out";
+
+        badge.textContent = Number(product.stock) > 0
+            ? "IN STOCK"
+            : "OUT OF STOCK";
+
+        imageWrapper.appendChild(badge);
+
+
+        // PRODUCT INFORMATION
+
+        const info = document.createElement("div");
+
+        info.className = "product-info";
+
+        const category = document.createElement("p");
+
+        category.className = "product-category";
+
+        category.textContent = product.category || "General";
+
+        const name = document.createElement("h3");
+
+        name.textContent = product.name || "Product";
+
+        const price = document.createElement("p");
+
+        price.className = "product-price";
+
+        price.textContent = Number(product.price || 0).toLocaleString(
+            "en-PK",
+            {
+                style: "currency",
+                currency: "PKR",
+                maximumFractionDigits: 0
+            }
+        );
+
+        const stock = document.createElement("p");
+
+        stock.className = Number(product.stock) > 0
+            ? "product-stock"
+            : "product-stock out-stock";
+
+        stock.textContent = Number(product.stock) > 0
+            ? product.stock + " items available"
+            : "Currently unavailable";
+
+
+        // ADD TO CART BUTTON
+
+        const button = document.createElement("button");
+
+        button.className = "add-cart-btn";
+
+        button.textContent = "🛒 Add to Cart";
+
+        if (Number(product.stock) <= 0) {
+
+            button.disabled = true;
+
+            button.textContent = "Out of Stock";
+
+        } else {
+
+            button.addEventListener("click", () => {
+
+                addToCart(product);
+
+            });
+
+        }
+
+
+        info.append(
+            category,
+            name,
+            price,
+            stock,
+            button
+        );
+
+        card.append(
+            imageWrapper,
+            info
+        );
+
+        productGrid.appendChild(card);
+
+    });
+
+}
+
+
+// ========================================
+// ADD TO CART
+// ========================================
+
+function addToCart(product) {
+
+    let cart = [];
+
+    try {
+
+        cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+        if (!Array.isArray(cart)) cart = [];
+
+    } catch (error) {
+
+        cart = [];
+
+    }
+
+    const existing = cart.find(item => {
+
+        return String(item._id) === String(product._id);
+
+    });
+
+
+    if (existing) {
+
+        if (Number(existing.quantity) >= Number(product.stock)) {
+
+            showToast("Maximum available stock reached!");
+
+            return;
+
+        }
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            _id: product._id,
+
+            name: product.name,
+
+            price: product.price,
+
+            image: product.image,
+
+            quantity: 1
+
+        });
+
+    }
+
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+
+    showToast("✓ Product added to cart!");
+
+}
+
+
+// ========================================
+// EVENT LISTENERS
+// ========================================
+
+searchInput.addEventListener("input", filterProducts);
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    filterProducts();
+
+});
+
+categoryFilter.addEventListener("change", () => {
+
+    selectCategory(categoryFilter.value);
+
+});
+
+sortFilter.addEventListener("change", filterProducts);
+
+
+document.querySelectorAll(".quick-category").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectCategory(button.dataset.category);
+
+    });
+
+});
+
+
+document.getElementById("resetFilters").addEventListener("click", () => {
+
+    searchInput.value = "";
+
+    sortFilter.value = "default";
+
+    selectCategory("all");
+
+});
+
+
+window.addEventListener("popstate", () => {
+
+    const category = getUrlCategory();
+
+    const matched = allProducts.find(product => {
+
+        return normalizeCategory(product.category) ===
+            normalizeCategory(category);
+
+    });
+
+    selectCategory(matched ? matched.category : "all", false);
+
+});
+
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+updateAuthArea();
+
+updateCartCount();
+
+loadProducts();
+
+</script>
+
+</body>
+</html>

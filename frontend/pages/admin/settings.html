@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | NexCart Admin</title>
+
+    <link rel="stylesheet" href="../../css/admin.css">
+
+    <style>
+        .settings-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .settings-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .settings-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .settings-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .settings-section input,
+        .settings-section select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .danger-btn {
+            background: #dc2626;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .danger-btn:hover {
+            background: #b91c1c;
+        }
+
+        .success-message {
+            color: green;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 650px) {
+            .settings-section {
+                padding: 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        <div class="settings-container">
+
+            <header>
+                <div>
+                    <h1>Admin Settings</h1>
+                    <p>Manage your NexCart store.</p>
+                </div>
+            </header>
+
+            <!-- STORE INFORMATION -->
+
+            <section class="settings-section">
+
+                <h2>Store Information</h2>
+
+                <label>Store Name</label>
+                <input type="text" id="storeName" value="NexCart">
+
+                <label>Store Email</label>
+                <input type="email" id="storeEmail"
+                    placeholder="admin@nexcart.com">
+
+                <label>Store Phone</label>
+                <input type="text" id="storePhone"
+                    placeholder="Enter phone number">
+
+                <button class="save-btn" onclick="saveSettings()">
+                    Save Store Information
+                </button>
+
+            </section>
+
+
+            <!-- ORDER SETTINGS -->
+
+            <section class="settings-section">
+
+                <h2>Order Settings</h2>
+
+                <label>Default Payment Method</label>
+
+                <select id="paymentMethod">
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="Online">Online Payment</option>
+                </select>
+
+                <button class="save-btn" onclick="saveSettings()">
+                    Save Order Settings
+                </button>
+
+            </section>
+
+
+            <!-- ACCOUNT SETTINGS -->
+
+            <section class="settings-section">
+
+                <h2>Account Settings</h2>
+
+                <p>Manage your administrator session.</p>
+
+                <br>
+
+                <button class="danger-btn" onclick="logout()">
+                    Logout
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        // ADMIN AUTHENTICATION
+
+        const token = localStorage.getItem("token");
+
+        let user = null;
+
+        try {
+            user = JSON.parse(
+                localStorage.getItem("user") || "null"
+            );
+        } catch (error) {
+            user = null;
+        }
+
+        if (!token || !user || user.role !== "admin") {
+
+            alert("Admin login required!");
+
+            window.location.href = "../login.html";
+
+        }
+
+
+        // SAVE SETTINGS
+
+        function saveSettings() {
+
+            const settings = {
+
+                storeName: document.getElementById("storeName").value.trim(),
+
+                storeEmail: document.getElementById("storeEmail").value.trim(),
+
+                storePhone: document.getElementById("storePhone").value.trim(),
+
+                paymentMethod: document.getElementById("paymentMethod").value
+
+            };
+
+            if (!settings.storeName) {
+                alert("Store name is required!");
+                return;
+            }
+
+            localStorage.setItem(
+                "nexcartSettings",
+                JSON.stringify(settings)
+            );
+
+            alert("Settings saved successfully!");
+
+        }
+
+
+        // LOAD SETTINGS
+
+        function loadSettings() {
+
+            try {
+
+                const settings = JSON.parse(
+                    localStorage.getItem("nexcartSettings") || "{}"
+                );
+
+                document.getElementById("storeName").value =
+                    settings.storeName || "NexCart";
+
+                document.getElementById("storeEmail").value =
+                    settings.storeEmail || "";
+
+                document.getElementById("storePhone").value =
+                    settings.storePhone || "";
+
+                document.getElementById("paymentMethod").value =
+                    settings.paymentMethod || "COD";
+
+            } catch (error) {
+
+                console.error("Settings Error:", error);
+
+            }
+
+        }
+
+
+        // LOGOUT
+
+        function logout() {
+
+            if (confirm("Are you sure you want to logout?")) {
+
+                localStorage.removeItem("token");
+
+                localStorage.removeItem("user");
+
+                window.location.href = "../login.html";
+
+            }
+
+        }
+
+
+        // INITIALIZE
+
+        if (token && user?.role === "admin") {
+            loadSettings();
+        }
+
+    </script>
+
+</body>
+</html>

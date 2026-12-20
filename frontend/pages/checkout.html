@@ -1,0 +1,910 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout | NexCart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+:root {
+    --primary: #2563eb;
+    --dark: #0f172a;
+    --text: #475569;
+    --muted: #94a3b8;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --success: #16a34a;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+header a {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CHECKOUT GRID */
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* BOX */
+
+.box {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.box h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.box-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--dark);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    background: #f8fafc;
+    transition: .3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px #2563eb12;
+}
+
+textarea {
+    height: 115px;
+    resize: vertical;
+}
+
+/* PAYMENT */
+
+.payment-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 18px;
+    border-radius: 11px;
+    margin-top: 10px;
+}
+
+.payment-icon {
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-info h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.payment-info p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.payment-check {
+    color: var(--success);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* ORDER SUMMARY */
+
+.summary-box {
+    position: sticky;
+    top: 25px;
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary-header span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.product-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.product-quantity {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.product-price {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* SUMMARY TOTAL */
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 19px 0;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.summary-row strong {
+    color: var(--dark);
+}
+
+.free {
+    color: var(--success) !important;
+    font-weight: 700;
+}
+
+.divider {
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+.total {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.total strong {
+    color: var(--primary);
+    font-size: 23px;
+}
+
+/* BUTTON */
+
+.place-order {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: .3s;
+}
+
+.place-order:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.place-order:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secure {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 50px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-box {
+        position: static;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    header {
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 0 15px;
+        margin: 30px auto;
+    }
+
+    .heading h1 {
+        font-size: 26px;
+    }
+
+    .box {
+        padding: 19px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">NexCart.</div>
+
+    <a href="cart.html">← Back to Cart</a>
+
+</header>
+
+
+<main class="container">
+
+    <div class="heading">
+
+        <h1>Secure Checkout</h1>
+
+        <p>Complete your delivery details and place your order.</p>
+
+    </div>
+
+
+    <div class="checkout-grid">
+
+
+        <!-- DELIVERY INFORMATION -->
+
+        <section class="box">
+
+            <h2>📍 Delivery Information</h2>
+
+            <p class="box-description">
+                Enter your details to receive your order.
+            </p>
+
+
+            <form id="checkoutForm">
+
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Customer Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        required
+                        maxlength="50"
+                        placeholder="Enter your full name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        required
+                        maxlength="20"
+                        placeholder="03XXXXXXXXX"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="address">
+                        Complete Delivery Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        required
+                        maxlength="500"
+                        placeholder="House number, street, area, city..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+
+                <label>Payment Method</label>
+
+                <div class="payment-card">
+
+                    <div class="payment-icon">
+                        💵
+                    </div>
+
+                    <div class="payment-info">
+
+                        <h3>Cash on Delivery</h3>
+
+                        <p>Pay when your order arrives.</p>
+
+                    </div>
+
+                    <div class="payment-check">
+                        ✓
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="place-order"
+                    id="orderBtn"
+                >
+                    Place Order →
+                </button>
+
+
+                <p id="message"></p>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ORDER SUMMARY -->
+
+        <section class="box summary-box">
+
+
+            <div class="summary-header">
+
+                <h2>Order Summary</h2>
+
+                <span id="itemCount">0 Items</span>
+
+            </div>
+
+
+            <div id="orderItems"></div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong id="subtotalAmount">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Delivery Charges</span>
+
+                <strong class="free">
+                    FREE
+                </strong>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="summary-row total">
+
+                <span>Total Amount</span>
+
+                <strong id="totalAmount">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="secure">
+                🔒 Secure Order Processing
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    © 2026 NexCart. All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+// ==================================
+// CONFIGURATION
+// ==================================
+
+const API_URL = "http://localhost:5000/api/orders";
+
+
+// ==================================
+// CUSTOMER AUTHENTICATION
+// ==================================
+
+const token =
+    localStorage.getItem("customerToken") ||
+    localStorage.getItem("token");
+
+let user = null;
+
+try {
+
+    user = JSON.parse(
+        localStorage.getItem("customerUser") ||
+        localStorage.getItem("user") ||
+        "null"
+    );
+
+} catch(error) {
+
+    user = null;
+
+}
+
+
+if (!token || !user || user.role !== "customer") {
+
+    alert("Please login with your customer account.");
+
+    window.location.href = "login.html";
+
+}
+
+
+// ==================================
+// GET CART
+// ==================================
+
+let cart = [];
+
+try {
+
+    cart = JSON.parse(
+        localStorage.getItem("cart") || "[]"
+    );
+
+    if (!Array.isArray(cart)) {
+        cart = [];
+    }
+
+} catch(error) {
+
+    cart = [];
+
+}
+
+
+// ==================================
+// CHECK CART
+// ==================================
+
+if (cart.length === 0) {
+
+    alert("Your cart is empty!");
+
+    window.location.href = "cart.html";
+
+}
+
+
+// ==================================
+// FORMAT PRICE
+// ==================================
+
+function formatPrice(price) {
+
+    return Number(price).toLocaleString("en-PK", {
+        maximumFractionDigits: 0
+    });
+
+}
+
+
+// ==================================
+// LOAD CUSTOMER DETAILS
+// ==================================
+
+document.getElementById("customerName").value =
+    user ? user.name || "" : "";
+
+document.getElementById("phone").value =
+    user ? user.phone || "" : "";
+
+
+// ==================================
+// DISPLAY ORDER SUMMARY
+// ==================================
+
+function displayOrderSummary() {
+
+    const orderItems =
+        document.getElementById("orderItems");
+
+    let total = 0;
+
+    let totalQuantity = 0;
+
+    orderItems.innerHTML = "";
+
+
+    cart.forEach(item => {
+
+        const price = Number(item.price) || 0;
+
+        const quantity = Number(item.quantity) || 0;
+
+        const subtotal = price * quantity;
+
+        total += subtotal;
+
+        totalQuantity += quantity;
+
+
+        const div = document.createElement("div");
+
+        div.className = "product";
+
+
+        const info = document.createElement("div");
+
+
+        const name = document.createElement("p");
+
+        name.className = "product-name";
+
+        name.textContent = item.name || "Product";
+
+
+        const quantityText = document.createElement("p");
+
+        quantityText.className = "product-quantity";
+
+        quantityText.textContent = "Quantity: " + quantity;
+
+
+        info.append(name, quantityText);
+
+
+        const amount = document.createElement("span");
+
+        amount.className = "product-price";
+
+        amount.textContent =
+            "Rs. " + formatPrice(subtotal);
+
+
+        div.append(info, amount);
+
+        orderItems.appendChild(div);
+
+    });
+
+
+    document.getElementById("subtotalAmount").textContent =
+        "Rs. " + formatPrice(total);
+
+
+    document.getElementById("totalAmount").textContent =
+        "Rs. " + formatPrice(total);
+
+
+    document.getElementById("itemCount").textContent =
+        totalQuantity + " Items";
+
+}
+
+displayOrderSummary();
+
+
+// ==================================
+// PLACE ORDER
+// ==================================
+
+document.getElementById("checkoutForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+
+    const customerName =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const shippingAddress =
+        document.getElementById("address").value.trim();
+
+
+    const message =
+        document.getElementById("message");
+
+    const button =
+        document.getElementById("orderBtn");
+
+
+    if (!customerName || !phone || !shippingAddress) {
+
+        message.style.color = "#dc2626";
+
+        message.textContent =
+            "Please fill all required fields.";
+
+        return;
+
+    }
+
+
+    if (!cart.length) {
+
+        message.style.color = "#dc2626";
+
+        message.textContent = "Your cart is empty!";
+
+        return;
+
+    }
+
+
+    const items = cart.map(item => ({
+
+        product: item._id,
+
+        quantity: Number(item.quantity)
+
+    }));
+
+
+    button.disabled = true;
+
+    button.textContent = "Processing Order...";
+
+    message.textContent = "";
+
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                "Authorization": "Bearer " + token
+
+            },
+
+            body: JSON.stringify({
+
+                items,
+
+                shippingAddress,
+
+                phone,
+
+                paymentMethod: "COD"
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "Order placement failed!"
+            );
+
+        }
+
+
+        // CLEAR CART
+
+        localStorage.removeItem("cart");
+
+
+        alert("Your order has been placed successfully!");
+
+
+        // REDIRECT
+
+        window.location.href = "my-orders.html";
+
+
+    } catch(error) {
+
+        message.style.color = "#dc2626";
+
+        message.textContent = error.message;
+
+        button.disabled = false;
+
+        button.textContent = "Place Order →";
+
+        console.error(error);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```

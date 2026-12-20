@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NexCart | Online Shopping</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="top-bar">
+    ✨ Welcome to NexCart – Your Smart Shopping Destination!
+</div>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="navbar-left">
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <a href="index.html" class="logo">
+            NexCart<span>.</span>
+        </a>
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+
+    <nav class="nav-links" id="mainNav">
+
+        <div class="sidebar-heading">
+
+            <span>NexCart Menu</span>
+
+            <button id="closeMenu" aria-label="Close menu">
+                ×
+            </button>
+
+        </div>
+
+        <a href="index.html">🏠 Home</a>
+
+        <a href="shop.html">🛍️ Shop</a>
+
+        <a href="pages/cart.html">🛒 Cart</a>
+
+        <a href="pages/my-orders.html">📦 My Orders</a>
+
+        <a href="pages/my-account.html">👤 My Account</a>
+
+        <div class="sidebar-auth" id="sidebarAuth"></div>
+
+    </nav>
+
+
+    <!-- MENU OVERLAY -->
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+
+    <!-- SEARCH -->
+
+    <form class="search-box" action="shop.html" method="GET">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+            type="search"
+            name="search"
+            placeholder="Search products...">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+    <!-- AUTH BUTTONS -->
+
+    <div class="header-buttons" id="authButtons">
+
+        <a
+            href="pages/Authentication/login.html"
+            class="login-btn">
+            Login
+        </a>
+
+        <a
+            href="pages/Authentication/register.html"
+            class="register-btn">
+            Sign Up
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                WELCOME TO NEXCART
+            </span>
+
+            <h1>
+                Everything You Love,
+                <span>All in One Place.</span>
+            </h1>
+
+            <p>
+                Discover amazing products, explore the latest collections
+                and enjoy a smarter shopping experience with NexCart.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="shop.html" class="shop-btn">
+                    Shop Now →
+                </a>
+
+                <a href="#categories" class="learn-btn">
+                    Explore Categories
+                </a>
+
+            </div>
+
+
+            <div class="hero-features">
+
+                <span>✓ Quality Products</span>
+
+                <span>✓ Easy Shopping</span>
+
+                <span>✓ Great Experience</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO IMAGE -->
+
+        <div class="hero-image">
+
+            <div class="hero-circle">
+                🛍️
+            </div>
+
+            <div class="floating-card card-one">
+                ✨ Smart Shopping
+            </div>
+
+            <div class="floating-card card-two">
+                💎 Amazing Collections
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BENEFITS SECTION -->
+
+    <section class="benefits">
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                🚚
+            </div>
+
+            <div>
+
+                <h3>Easy Ordering</h3>
+
+                <p>
+                    Simple shopping experience
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                💎
+            </div>
+
+            <div>
+
+                <h3>Quality Products</h3>
+
+                <p>
+                    Explore amazing collections
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                🔒
+            </div>
+
+            <div>
+
+                <h3>Secure Shopping</h3>
+
+                <p>
+                    Shop with confidence
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CATEGORIES SECTION -->
+
+    <section class="section" id="categories">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="small-heading">
+                    EXPLORE COLLECTIONS
+                </span>
+
+                <h2>Shop By Category</h2>
+
+                <p>
+                    Find exactly what you are looking for.
+                </p>
+
+            </div>
+
+            <a href="shop.html" class="view-link">
+                View All →
+            </a>
+
+        </div>
+
+
+
+        <div class="categories">
+
+
+            <a
+                href="shop.html?category=Electronics"
+                class="category electronics">
+
+                <span>🎧</span>
+
+                <h3>Electronics</h3>
+
+                <p>Explore gadgets</p>
+
+                <small>Explore Now →</small>
+
+            </a>
+
+
+
+            <a
+                href="shop.html?category=Fashion"
+                class="category fashion">
+
+                <span>👕</span>
+
+                <h3>Fashion</h3>
+
+                <p>Upgrade your style</p>
+
+                <small>Explore Now →</small>
+
+            </a>
+
+
+
+            <a
+                href="shop.html?category=Accessories"
+                class="category accessories">
+
+                <span>⌚</span>
+
+                <h3>Accessories</h3>
+
+                <p>Complete your look</p>
+
+                <small>Explore Now →</small>
+
+            </a>
+
+
+
+            <a
+                href="shop.html?category=Home%20%26%20Living"
+                class="category home">
+
+                <span>🏠</span>
+
+                <h3>Home & Living</h3>
+
+                <p>Beautiful living</p>
+
+                <small>Explore Now →</small>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FEATURED PRODUCTS -->
+
+    <section class="featured">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="small-heading">
+                    HANDPICKED FOR YOU
+                </span>
+
+                <h2>Featured Products</h2>
+
+                <p>
+                    Discover something special today.
+                </p>
+
+            </div>
+
+            <a href="shop.html" class="view-link">
+                Explore Shop →
+            </a>
+
+        </div>
+
+
+
+        <div class="empty-products">
+
+            <div class="empty-icon">
+                ✨
+            </div>
+
+            <h3>Something Amazing Awaits!</h3>
+
+            <p>
+                Explore our shop and discover your favorite products.
+            </p>
+
+            <a href="shop.html" class="shop-btn">
+                Browse Products →
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- NEWSLETTER -->
+
+    <section class="newsletter">
+
+        <div>
+
+            <span>STAY CONNECTED</span>
+
+            <h2>Shopping Made Simple.</h2>
+
+            <p>
+                Discover your next favorite product with NexCart.
+            </p>
+
+        </div>
+
+        <a href="shop.html" class="newsletter-btn">
+            Start Shopping →
+        </a>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+
+    <div class="footer-content">
+
+
+        <div class="footer-brand">
+
+            <h2>
+                NexCart<span>.</span>
+            </h2>
+
+            <p>
+                Your favorite destination for smarter online shopping.
+            </p>
+
+        </div>
+
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="pages/cart.html">Cart</a>
+
+        </div>
+
+
+
+        <div>
+
+            <h3>Customer</h3>
+
+            <a href="pages/Authentication/login.html">Login</a>
+
+            <a href="pages/Authentication/register.html">Register</a>
+
+            <a href="pages/my-orders.html">My Orders</a>
+
+            <a href="pages/my-account.html">My Account</a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 NexCart. All Rights Reserved.
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ========================================
+// AUTHENTICATION
+// ========================================
+
+const token = localStorage.getItem("token");
+
+let user = null;
+
+try {
+
+    user = JSON.parse(
+        localStorage.getItem("user") || "null"
+    );
+
+} catch (error) {
+
+    user = null;
+
+}
+
+
+const authButtons =
+    document.getElementById("authButtons");
+
+const sidebarAuth =
+    document.getElementById("sidebarAuth");
+
+
+// ========================================
+// AUTH UI
+// ========================================
+
+if (token && user) {
+
+
+    const safeName = String(
+        user.name || "User"
+    ).replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[char]);
+
+
+    authButtons.innerHTML = `
+
+        <span class="welcome">
+            Welcome, ${safeName}
+        </span>
+
+        <button
+            class="logout-btn"
+            onclick="logoutUser()">
+            Logout
+        </button>
+
+    `;
+
+
+    sidebarAuth.innerHTML = `
+
+        <button
+            class="sidebar-logout"
+            onclick="logoutUser()">
+            Logout
+        </button>
+
+    `;
+
+
+} else {
+
+
+    sidebarAuth.innerHTML = `
+
+        <a href="pages/Authentication/login.html">
+            Login
+        </a>
+
+        <a href="pages/Authentication/register.html">
+            Register
+        </a>
+
+    `;
+
+}
+
+
+
+// ========================================
+// LOGOUT
+// ========================================
+
+function logoutUser() {
+
+
+    if (!confirm("Are you sure you want to logout?")) {
+
+        return;
+
+    }
+
+
+    localStorage.removeItem("token");
+
+    localStorage.removeItem("user");
+
+
+    window.location.href =
+        "pages/Authentication/login.html";
+
+}
+
+
+
+// ========================================
+// SIDEBAR ELEMENTS
+// ========================================
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const closeMenu =
+    document.getElementById("closeMenu");
+
+const mainNav =
+    document.getElementById("mainNav");
+
+const menuOverlay =
+    document.getElementById("menuOverlay");
+
+
+
+// ========================================
+// OPEN MENU
+// ========================================
+
+function openMenu() {
+
+    mainNav.classList.add("show");
+
+    menuOverlay.classList.add("show");
+
+    document.body.classList.add("menu-open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "true"
+    );
+
+}
+
+
+
+// ========================================
+// CLOSE MENU
+// ========================================
+
+function hideMenu() {
+
+    mainNav.classList.remove("show");
+
+    menuOverlay.classList.remove("show");
+
+    document.body.classList.remove("menu-open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+
+
+// ========================================
+// MENU EVENTS
+// ========================================
+
+menuToggle.addEventListener(
+    "click",
+    openMenu
+);
+
+
+closeMenu.addEventListener(
+    "click",
+    hideMenu
+);
+
+
+menuOverlay.addEventListener(
+    "click",
+    hideMenu
+);
+
+
+mainNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener(
+        "click",
+        hideMenu
+    );
+
+});
+
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        hideMenu();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Login | NexCart</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+header a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px #0000000d;
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #2563eb15;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.login-btn:hover {
+    background: #1d4ed8;
+}
+
+.login-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+}
+
+.register a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media(max-width: 500px) {
+    .login-card {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NexCart.</div>
+    <a href="../shop.html">← Back to Shop</a>
+</header>
+
+<main class="container">
+
+    <div class="login-card">
+
+        <div class="icon">👤</div>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">
+            Login to your NexCart account and continue shopping.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-btn"
+                id="loginBtn"
+            >
+                Login to Account
+            </button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <div class="register">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 NexCart. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const API_URL = "http://localhost:5000/api/users";
+
+const loginForm = document.getElementById("loginForm");
+
+const emailInput = document.getElementById("email");
+
+const passwordInput = document.getElementById("password");
+
+const loginBtn = document.getElementById("loginBtn");
+
+const message = document.getElementById("message");
+
+
+// PASSWORD SHOW / HIDE
+
+document.getElementById("togglePassword")
+.addEventListener("click", function() {
+
+    const isPassword =
+        passwordInput.type === "password";
+
+    passwordInput.type =
+        isPassword ? "text" : "password";
+
+    this.textContent =
+        isPassword ? "Hide" : "Show";
+
+});
+
+
+// CUSTOMER LOGIN
+
+loginForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
+
+    const password = passwordInput.value;
+
+    message.textContent = "";
+
+    loginBtn.disabled = true;
+
+    loginBtn.textContent = "Logging in...";
+
+    try {
+
+        const response = await fetch(API_URL + "/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                email,
+                password
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "Login failed"
+            );
+
+        }
+
+        if (!data.token || !data.user) {
+
+            throw new Error("Invalid server response.");
+
+        }
+
+        // CUSTOMER ROLE CHECK
+
+        if (data.user.role !== "customer") {
+
+            throw new Error(
+                "Please use your customer account."
+            );
+
+        }
+
+        // SAVE CUSTOMER SESSION
+
+        localStorage.setItem(
+            "customerToken",
+            data.token
+        );
+
+        localStorage.setItem(
+            "customerUser",
+            JSON.stringify(data.user)
+        );
+
+        // SUCCESS
+
+        message.style.color = "#16a34a";
+
+        message.textContent =
+            "Login successful! Redirecting...";
+
+        loginBtn.textContent = "Success!";
+
+        setTimeout(() => {
+
+            window.location.href = "../shop.html";
+
+        }, 1000);
+
+    } catch(error) {
+
+        message.style.color = "#dc2626";
+
+        message.textContent = error.message;
+
+        loginBtn.disabled = false;
+
+        loginBtn.textContent = "Login to Account";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

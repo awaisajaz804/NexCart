@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | NexCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-size: 27px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 15px #00000010;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-header h3 {
+            color: #2563eb;
+            margin-bottom: 7px;
+        }
+
+        .status {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            height: fit-content;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .order-details {
+            margin-top: 18px;
+            line-height: 1.9;
+            color: #475569;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            margin-top: 18px;
+            padding: 11px 20px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cancel-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 15px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        #message {
+            margin-bottom: 20px;
+            color: #dc2626;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NexCart.</div>
+    <a href="../shop.html">Continue Shopping</a>
+</header>
+
+<main class="container">
+
+    <h1>My Orders</h1>
+
+    <p id="message"></p>
+
+    <div id="ordersContainer">
+        Loading your orders...
+    </div>
+
+</main>
+
+<script>
+    const API_URL = "http://localhost:5000/api/orders";
+
+    // Customer Authentication
+    const token =
+        localStorage.getItem("customerToken") ||
+        localStorage.getItem("token");
+
+    let user = null;
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem("customerUser") ||
+            localStorage.getItem("user") ||
+            "null"
+        );
+    } catch (error) {
+        user = null;
+    }
+
+    if (!token || !user || user.role !== "customer") {
+        alert("Please login with your customer account.");
+        window.location.href = "login.html";
+    }
+
+    // Load Customer Orders
+    async function loadOrders() {
+
+        const container = document.getElementById("ordersContainer");
+        const message = document.getElementById("message");
+
+        container.textContent = "Loading your orders...";
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch(API_URL + "/my-orders", {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to load orders.");
+            }
+
+            const orders = data.orders || [];
+
+            container.innerHTML = "";
+
+            if (orders.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty">
+                        <h2>No Orders Found</h2>
+                        <p>You have not placed any orders yet.</p>
+                        <a href="../shop.html">Start Shopping</a>
+                    </div>
+                `;
+
+                return;
+            }
+
+            orders.forEach(order => {
+
+                const card = document.createElement("div");
+                card.className = "order-card";
+
+                const header = document.createElement("div");
+                header.className = "order-header";
+
+                const info = document.createElement("div");
+
+                const orderTitle = document.createElement("h3");
+                orderTitle.textContent = "Order #" + order._id;
+
+                const date = document.createElement("p");
+                date.textContent = "Date: " +
+                    new Date(order.createdAt).toLocaleDateString();
+
+                info.append(orderTitle, date);
+
+                const status = document.createElement("span");
+                status.className = "status";
+                status.textContent = order.orderStatus || "Pending";
+
+                header.append(info, status);
+                card.appendChild(header);
+
+                // Order Items
+                (order.items || []).forEach(item => {
+
+                    const row = document.createElement("div");
+                    row.className = "order-item";
+
+                    const name = document.createElement("span");
+                    name.textContent =
+                        (item.name || "Product") +
+                        " × " + item.quantity;
+
+                    const price = document.createElement("span");
+                    price.textContent =
+                        "Rs. " +
+                        (Number(item.price) * Number(item.quantity));
+
+                    row.append(name, price);
+                    card.appendChild(row);
+                });
+
+                // Order Details
+                const details = document.createElement("div");
+                details.className = "order-details";
+
+                const address = document.createElement("p");
+                address.textContent =
+                    "Delivery Address: " + (order.shippingAddress || "");
+
+                const phone = document.createElement("p");
+                phone.textContent =
+                    "Phone: " + (order.phone || "");
+
+                const payment = document.createElement("p");
+                payment.textContent =
+                    "Payment Method: " + (order.paymentMethod || "COD");
+
+                const paymentStatus = document.createElement("p");
+                paymentStatus.textContent =
+                    "Payment Status: " + (order.paymentStatus || "Pending");
+
+                details.append(address, phone, payment, paymentStatus);
+                card.appendChild(details);
+
+                // Total
+                const total = document.createElement("div");
+                total.className = "total";
+
+                const totalLabel = document.createElement("span");
+                totalLabel.textContent = "Total Amount";
+
+                const totalValue = document.createElement("span");
+                totalValue.textContent = "Rs. " + order.totalAmount;
+
+                total.append(totalLabel, totalValue);
+                card.appendChild(total);
+
+                // Cancel Order Button
+                if (
+                    order.orderStatus === "Pending" ||
+                    order.orderStatus === "Processing"
+                ) {
+
+                    const cancelButton = document.createElement("button");
+
+                    cancelButton.className = "cancel-btn";
+                    cancelButton.textContent = "Cancel Order";
+
+                    cancelButton.addEventListener("click", function() {
+                        cancelOrder(order._id, cancelButton);
+                    });
+
+                    card.appendChild(cancelButton);
+                }
+
+                container.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            container.textContent = "";
+            message.textContent = error.message;
+
+            console.error(error);
+        }
+    }
+
+    // Cancel Customer Order
+    async function cancelOrder(orderId, button) {
+
+        const confirmCancel = confirm(
+            "Are you sure you want to cancel this order?"
+        );
+
+        if (!confirmCancel) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Cancelling...";
+
+        try {
+
+            const response = await fetch(
+                API_URL + "/" + orderId + "/cancel",
+                {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Order cancellation failed.");
+            }
+
+            alert("Your order has been cancelled successfully!");
+
+            loadOrders();
+
+        } catch (error) {
+
+            alert(error.message);
+
+            button.disabled = false;
+            button.textContent = "Cancel Order";
+
+        }
+    }
+
+    // Start
+    loadOrders();
+
+</script>
+
+</body>
+</html>

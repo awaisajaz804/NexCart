@@ -1,0 +1,1154 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Orders | NexCart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+:root {
+    --primary: #2563eb;
+    --dark: #0f172a;
+    --text: #475569;
+    --muted: #94a3b8;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 19px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.header-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ORDER CARD */
+
+.order-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    transition: .3s;
+}
+
+.order-card:hover {
+    box-shadow: 0 8px 25px #00000008;
+    border-color: #bfdbfe;
+}
+
+/* ORDER HEADER */
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-id {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+.order-date {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* STATUS */
+
+.status {
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.processing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.shipped {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.delivered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.unknown {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* TRACKING */
+
+.tracking {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 27px 10px;
+    position: relative;
+}
+
+.tracking-step {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.tracking-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto auto 9px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tracking-step.active .tracking-icon {
+    background: var(--primary);
+    color: white;
+}
+
+.tracking-step.completed .tracking-icon {
+    background: #16a34a;
+    color: white;
+}
+
+.tracking-step p {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.tracking-step.active p,
+.tracking-step.completed p {
+    color: var(--dark);
+}
+
+.tracking-line {
+    height: 3px;
+    background: #e2e8f0;
+    flex: 1;
+    margin-top: -19px;
+}
+
+.tracking-line.completed {
+    background: #16a34a;
+}
+
+/* PRODUCTS */
+
+.section-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 22px 0 12px;
+}
+
+.product-list {
+    border-top: 1px solid #f1f5f9;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.product-name {
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.product-quantity {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.product-price {
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ORDER INFORMATION */
+
+.order-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 11px;
+    margin-top: 20px;
+}
+
+.info-box small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.info-box strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.total {
+    color: var(--primary);
+    font-size: 19px !important;
+}
+
+/* ADDRESS */
+
+.address-box {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.address-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.address-box strong {
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #fff1f2;
+    color: #dc2626;
+    border: 1px solid #fecdd3;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cancel-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.cancel-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.message {
+    background: white;
+    padding: 65px 20px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.empty-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.message h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.message p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.shop-btn {
+    display: inline-block;
+    margin-top: 22px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* RETRY */
+
+.retry-btn {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+}
+
+footer p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .order-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 0 15px;
+        margin: 30px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .order-card {
+        padding: 18px;
+    }
+
+    .tracking {
+        margin: 25px 0;
+    }
+
+    .tracking-step p {
+        font-size: 9px;
+    }
+
+    .tracking-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .order-info {
+        padding: 15px;
+        gap: 20px 10px;
+    }
+
+    .product-item {
+        align-items: flex-start;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">NexCart.</div>
+
+    <a href="index.html" class="header-link">
+        ← Back to Home
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <h1>My Orders 📦</h1>
+
+        <p>
+            Track your orders and manage your purchases.
+        </p>
+
+    </div>
+
+
+    <div id="ordersContainer">
+
+        <div class="message">
+            <div class="empty-icon">⏳</div>
+            <h2>Loading Orders...</h2>
+            <p>Please wait while we fetch your orders.</p>
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <h2>NexCart.</h2>
+
+    <p>© 2026 NexCart. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+// ==================================
+// CONFIGURATION
+// ==================================
+
+const API_URL = "http://localhost:5000/api/orders";
+
+
+// ==================================
+// CUSTOMER AUTHENTICATION
+// ==================================
+
+const token =
+    localStorage.getItem("customerToken") ||
+    localStorage.getItem("token");
+
+const ordersContainer =
+    document.getElementById("ordersContainer");
+
+
+if (!token) {
+
+    alert("Please login to view your orders.");
+
+    window.location.href = "login.html";
+
+} else {
+
+    loadMyOrders();
+
+}
+
+
+// ==================================
+// HTML SECURITY
+// ==================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[char]);
+
+}
+
+
+// ==================================
+// FORMAT PRICE
+// ==================================
+
+function formatPrice(value) {
+
+    return Number(value || 0).toLocaleString("en-PK", {
+        maximumFractionDigits: 0
+    });
+
+}
+
+
+// ==================================
+// FORMAT DATE
+// ==================================
+
+function formatDate(date) {
+
+    if (!date) return "N/A";
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        return "N/A";
+    }
+
+    return parsedDate.toLocaleDateString("en-PK", {
+
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+
+    });
+
+}
+
+
+// ==================================
+// LOAD MY ORDERS
+// ==================================
+
+async function loadMyOrders() {
+
+    ordersContainer.innerHTML = `
+        <div class="message">
+            <div class="empty-icon">⏳</div>
+            <h2>Loading Orders...</h2>
+            <p>Please wait.</p>
+        </div>
+    `;
+
+    try {
+
+        const response = await fetch(API_URL + "/my-orders", {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (response.status === 401 || response.status === 403) {
+
+            localStorage.removeItem("customerToken");
+            localStorage.removeItem("customerUser");
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            alert("Session expired. Please login again.");
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "Orders could not be loaded."
+            );
+
+        }
+
+
+        const orders = Array.isArray(data.orders)
+            ? data.orders
+            : [];
+
+
+        displayOrders(orders);
+
+    }
+
+    catch(error) {
+
+        console.error("Orders Error:", error);
+
+        ordersContainer.innerHTML = `
+
+            <div class="message">
+
+                <div class="empty-icon">⚠️</div>
+
+                <h2>Unable to Load Orders</h2>
+
+                <p>${escapeHTML(error.message)}</p>
+
+                <button
+                    class="retry-btn"
+                    onclick="loadMyOrders()"
+                >
+                    Try Again
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// ==================================
+// ORDER STATUS CLASS
+// ==================================
+
+function getStatusClass(status) {
+
+    const statuses = {
+
+        pending: "pending",
+        processing: "processing",
+        shipped: "shipped",
+        delivered: "delivered",
+        cancelled: "cancelled"
+
+    };
+
+    return statuses[String(status).toLowerCase()] || "unknown";
+
+}
+
+
+// ==================================
+// ORDER TRACKING
+// ==================================
+
+function getTracking(status) {
+
+    const steps = [
+        "Pending",
+        "Processing",
+        "Shipped",
+        "Delivered"
+    ];
+
+    const current = String(status).toLowerCase();
+
+    if (current === "cancelled") {
+
+        return `
+            <div class="tracking">
+
+                <div class="tracking-step active">
+
+                    <div class="tracking-icon">✕</div>
+
+                    <p>Cancelled</p>
+
+                </div>
+
+            </div>
+        `;
+
+    }
+
+    const currentIndex = steps.findIndex(
+        step => step.toLowerCase() === current
+    );
+
+    return `
+
+        <div class="tracking">
+
+            ${steps.map((step, index) => {
+
+                let state = "";
+
+                if (currentIndex >= 0) {
+
+                    if (index < currentIndex) {
+                        state = "completed";
+                    }
+
+                    else if (index === currentIndex) {
+                        state = "active";
+                    }
+
+                }
+
+                return `
+
+                    <div class="tracking-step ${state}">
+
+                        <div class="tracking-icon">
+
+                            ${state === "completed" ? "✓" : index + 1}
+
+                        </div>
+
+                        <p>${step}</p>
+
+                    </div>
+
+                    ${
+                        index < steps.length - 1
+                        ? `<div class="tracking-line ${
+                            currentIndex > index ? "completed" : ""
+                        }"></div>`
+                        : ""
+                    }
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+// ==================================
+// DISPLAY ORDERS
+// ==================================
+
+function displayOrders(orders) {
+
+    if (!orders.length) {
+
+        ordersContainer.innerHTML = `
+
+            <div class="message">
+
+                <div class="empty-icon">🛍️</div>
+
+                <h2>No Orders Yet!</h2>
+
+                <p>
+                    You haven't placed any orders.
+                    Start shopping and discover amazing products.
+                </p>
+
+                <a href="../shop.html" class="shop-btn">
+                    Explore Products →
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    ordersContainer.innerHTML = orders.map(order => {
+
+        const orderId = String(order._id || "");
+
+        const status = String(
+            order.orderStatus || "Pending"
+        );
+
+        const statusClass = getStatusClass(status);
+
+        const orderDate = formatDate(order.createdAt);
+
+
+        const items = Array.isArray(order.items)
+            ? order.items
+            : [];
+
+
+        const productsHTML = items.map(item => {
+
+            const productName =
+                item.name ||
+                item.product?.name ||
+                "Product";
+
+            const quantity = Number(item.quantity) || 0;
+
+            const price = Number(item.price) || 0;
+
+            const subtotal = price * quantity;
+
+
+            return `
+
+                <div class="product-item">
+
+                    <div>
+
+                        <p class="product-name">
+                            ${escapeHTML(productName)}
+                        </p>
+
+                        <p class="product-quantity">
+                            Quantity: ${quantity}
+                        </p>
+
+                    </div>
+
+                    <strong class="product-price">
+                        Rs. ${formatPrice(subtotal)}
+                    </strong>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+
+        const canCancel =
+
+            status.toLowerCase() === "pending" ||
+            status.toLowerCase() === "processing";
+
+
+        return `
+
+            <div class="order-card">
+
+                <!-- HEADER -->
+
+                <div class="order-header">
+
+                    <div>
+
+                        <div class="order-id">
+                            Order #${escapeHTML(orderId.slice(-8))}
+                        </div>
+
+                        <div class="order-date">
+                            Placed on ${escapeHTML(orderDate)}
+                        </div>
+
+                    </div>
+
+                    <span class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </span>
+
+                </div>
+
+
+                <!-- TRACKING -->
+
+                ${getTracking(status)}
+
+
+                <!-- PRODUCTS -->
+
+                <h3 class="section-title">
+                    Ordered Products
+                </h3>
+
+                <div class="product-list">
+
+                    ${productsHTML || `
+                        <p>No product details available.</p>
+                    `}
+
+                </div>
+
+
+                <!-- ORDER INFORMATION -->
+
+                <div class="order-info">
+
+
+                    <div class="info-box">
+
+                        <small>Total Amount</small>
+
+                        <strong class="total">
+                            Rs. ${formatPrice(order.totalAmount)}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <small>Payment Method</small>
+
+                        <strong>
+                            ${escapeHTML(order.paymentMethod || "COD")}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <small>Payment Status</small>
+
+                        <strong>
+                            ${escapeHTML(order.paymentStatus || "Pending")}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <small>Phone Number</small>
+
+                        <strong>
+                            ${escapeHTML(order.phone || "N/A")}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="address-box">
+
+                    <small>📍 Delivery Address</small>
+
+                    <strong>
+                        ${escapeHTML(order.shippingAddress || "N/A")}
+                    </strong>
+
+                </div>
+
+
+                <!-- CANCEL -->
+
+                ${
+
+                    canCancel
+
+                    ? `
+
+                        <button
+
+                            class="cancel-btn"
+
+                            data-order-id="${escapeHTML(orderId)}"
+
+                        >
+
+                            ✕ Cancel Order
+
+                        </button>
+
+                    `
+
+                    : ""
+
+                }
+
+
+            </div>
+
+        `;
+
+    }).join("");
+
+
+    // Attach cancellation events safely
+
+    ordersContainer.querySelectorAll(".cancel-btn")
+    .forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            cancelOrder(
+                this.dataset.orderId,
+                this
+            );
+
+        });
+
+    });
+
+}
+
+
+// ==================================
+// CANCEL ORDER
+// ==================================
+
+async function cancelOrder(orderId, button) {
+
+    const confirmed = confirm(
+        "Are you sure you want to cancel this order?"
+    );
+
+    if (!confirmed) return;
+
+
+    button.disabled = true;
+
+    button.textContent = "Cancelling...";
+
+
+    try {
+
+        const response = await fetch(
+
+            API_URL + "/" + encodeURIComponent(orderId) + "/cancel",
+
+            {
+
+                method: "PUT",
+
+                headers: {
+
+                    "Authorization": "Bearer " + token
+
+                }
+
+            }
+
+        );
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "Order cancellation failed."
+            );
+
+        }
+
+
+        alert("Order cancelled successfully!");
+
+
+        await loadMyOrders();
+
+
+    }
+
+    catch(error) {
+
+        console.error("Cancel Error:", error);
+
+        alert(error.message);
+
+        button.disabled = false;
+
+        button.textContent = "✕ Cancel Order";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
